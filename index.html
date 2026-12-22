@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Culture of Your Life — A Twisting Timeline of Pop Culture, Memes &amp; World History</title>
+  <meta name="description" content="Trace forty-seven years of memes, music, cinema, technology, and global turning points along a smooth twisting timeline — personalized to your birthday." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181715'/%3E%3Cpath d='M32 10 C46 18 18 30 32 38 C46 46 22 52 32 56' fill='none' stroke='%23f8f6f1' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23b84a27'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body class="is-intro">
+
+  <!-- Calm Archival Opening Veil -->
+  <section id="intro" class="intro" aria-label="Welcome">
+    <div class="intro-inner">
+      <div class="intro-ribbon-mark" aria-hidden="true">
+        <svg viewBox="0 0 120 26" fill="none">
+          <path d="M4 13 C26 2, 42 24, 62 13 C82 2, 98 24, 116 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="62" cy="13" r="3.4" fill="#B84A27"/>
+        </svg>
+      </div>
+      <h1 class="intro-title">Culture of <em>Your</em> Life</h1>
+      <p class="intro-sub">
+        Memes, music, cinema, and turning points from 1980 to 2026 — traced along one twisting line. Enter your birthday to illuminate the years you've lived, or wander freely.
+      </p>
+
+      <form id="bdayForm" class="bday-form" autocomplete="off">
+        <div class="bday-fields">
+          <label class="bday-field">
+            <span>Month</span>
+            <select id="bMonth" aria-label="Birth month" required>
+              <option value="" disabled selected>Month</option>
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+          </label>
+          <label class="bday-field bday-day">
+            <span>Day</span>
+            <select id="bDay" aria-label="Birth day" required>
+              <option value="" disabled selected>Day</option>
+            </select>
+          </label>
+          <label class="bday-field bday-year">
+            <span>Year</span>
+            <select id="bYear" aria-label="Birth year" required>
+              <option value="" disabled selected>Year</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" id="beginBtn" class="btn-primary">Begin my timeline</button>
+      </form>
+
+      <div class="intro-divider" aria-hidden="true"><span>or</span></div>
+      <button type="button" id="openTimelineBtn" class="btn-link">Explore the open timeline &rarr;</button>
+    </div>
+  </section>
+
+  <!-- Minimal Floating Navigation Header -->
+  <header id="topbar" class="topbar" hidden>
+    <div class="topbar-inner">
+      <button type="button" id="brandBtn" class="brand" title="Back to birthday picker">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Culture of <em>Your</em> Life</span>
+      </button>
+
+      <nav class="filters" id="filterBar" aria-label="Filter timeline">
+        <button type="button" class="f-btn is-active" data-filter="all">All</button>
+        <button type="button" class="f-btn f-bday" data-filter="birthdays" id="filterBdayBtn" hidden>Birthdays</button>
+        <button type="button" class="f-btn" data-filter="meme">Memes</button>
+        <button type="button" class="f-btn" data-filter="world">World</button>
+        <button type="button" class="f-btn" data-filter="media">Music &amp; Film</button>
+        <button type="button" class="f-btn" data-filter="tech">Tech &amp; Games</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" id="bdayChipBtn" class="bday-chip" title="Set or change birthday">Set birthday</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Timeline Workspace -->
+  <main id="app" class="app" hidden>
+    <!-- Quiet Archival Prologue / Personalized Life Banner -->
+    <section class="prologue" id="prologue">
+      <p class="prologue-kicker" id="prologueKicker">ARCHIVE · 1980 — 2026</p>
+      <h2 class="prologue-title" id="prologueTitle">The open timeline of modern culture.</h2>
+      <p class="prologue-meta" id="prologueMeta"></p>
+      <div class="prologue-actions" id="prologueActions" hidden>
+        <button type="button" id="jumpBirthBtn" class="btn-subtle">Jump to birth year</button>
+        <button type="button" id="nextMatchBtn" class="btn-subtle btn-accent">Next birthday highlight &darr;</button>
+        <button type="button" id="clearBdayBtn" class="btn-ghost">Clear</button>
+      </div>
+    </section>
+
+    <!-- The Smooth Twisting Timeline Stage -->
+    <div class="stage" id="stage">
+      <svg id="ribbonSvg" class="ribbon-svg" aria-hidden="true" preserveAspectRatio="none">
+        <path id="ribbonTrack" class="ribbon-track" d="" />
+        <path id="ribbonProgress" class="ribbon-progress" d="" />
+        <g id="ribbonNodes"></g>
+        <circle id="ribbonStylus" class="ribbon-stylus" cx="0" cy="0" r="5" />
+      </svg>
+      <div id="timelineList" class="timeline-list" role="list"></div>
+    </div>
+
+    <footer class="colophon">
+      <p>Culture of Your Life &middot; 1980&ndash;2026 &middot; Tap any moment to read the full story.</p>
+    </footer>
+  </main>
+
+  <!-- Minimal Edge Decade Scrubber -->
+  <aside id="scrubber" class="scrubber" hidden aria-label="Jump to decade">
+    <button type="button" class="sc-btn" data-decade="1980">80s</button>
+    <button type="button" class="sc-btn" data-decade="1990">90s</button>
+    <button type="button" class="sc-btn" data-decade="2000">00s</button>
+    <button type="button" class="sc-btn" data-decade="2010">10s</button>
+    <button type="button" class="sc-btn" data-decade="2020">20s</button>
+  </aside>
+
+  <!-- Distraction-Free Editorial Reader Drawer / Sheet -->
+  <div id="readerBackdrop" class="reader-backdrop" hidden></div>
+  <aside id="reader" class="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-top">
+      <span class="reader-date" id="readerDate"></span>
+      <button type="button" id="readerClose" class="reader-close" aria-label="Close reader">&times;</button>
+    </div>
+    <div class="reader-scroll" id="readerScroll">
+      <div class="reader-badges" id="readerBadges"></div>
+      <h2 class="reader-title" id="readerTitle"></h2>
+      <p class="reader-hook" id="readerHook"></p>
+      <figure class="reader-figure">
+        <img id="readerImg" alt="" loading="eager" />
+        <figcaption id="readerCaption"></figcaption>
+      </figure>
+      <div class="reader-body" id="readerBody"></div>
+    </div>
+    <div class="reader-nav">
+      <button type="button" id="readerPrev" class="rnav-btn">&larr; Previous</button>
+      <span class="rnav-idx" id="readerIdx"></span>
+      <button type="button" id="readerNext" class="rnav-btn">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <!-- Compact Birthday Modal (when changing birthday from inside the timeline) -->
+  <div id="bdayModal" class="bday-modal" hidden role="dialog" aria-modal="true" aria-label="Set your birthday">
+    <div class="bday-modal-card">
+      <div class="bm-head">
+        <h3>Your birthday</h3>
+        <button type="button" id="bmClose" class="reader-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="bm-sub">Highlight events from your birth year, your exact calendar birthday, and mark your age along the curve.</p>
+      <form id="modalBdayForm" class="bday-form">
+        <div class="bday-fields">
+          <label class="bday-field">
+            <span>Month</span>
+            <select id="mMonth" aria-label="Birth month" required>
+              <option value="" disabled selected>Month</option>
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+          </label>
+          <label class="bday-field bday-day">
+            <span>Day</span>
+            <select id="mDay" aria-label="Birth day" required>
+              <option value="" disabled selected>Day</option>
+            </select>
+          </label>
+          <label class="bday-field bday-year">
+            <span>Year</span>
+            <select id="mYear" aria-label="Birth year" required>
+              <option value="" disabled selected>Year</option>
+            </select>
+          </label>
+        </div>
+        <div class="bm-actions">
+          <button type="submit" class="btn-primary">Apply birthday</button>
+          <button type="button" id="bmClear" class="btn-subtle">Remove birthday</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/events.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
